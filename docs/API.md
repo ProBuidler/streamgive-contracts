@@ -119,6 +119,7 @@ returns `NotRegistered`; boolean/list views return empty/false for absent data.
 | `set_country_code` | `owner: Address, code: Option<String>` / `Result<(), Error>` | owner | `InvalidCountryCode`, `NotRegistered` | `cntrycode` |
 | `metadata_uri` | `owner: Address` / `Option<String>` | none | — | — |
 | `get_ngo` | `owner: Address` / `Result<Ngo, Error>` | none | `NotRegistered` | — |
+| `owner_by_name` | `name: String` / `Option<Address>` | none | — | — |
 | `is_verified` | `owner: Address` / `bool` | none | — | — |
 | `ngo_count` | none / `u64` | none | — | — |
 | `verified_count` | none / `u64` | none | — | — |
