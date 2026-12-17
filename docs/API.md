@@ -65,6 +65,7 @@ abort the invocation.
 | `create_stream` | `donor, ngo, token: Address, deposit, rate: i128` / `Result<u64, Error>` | donor | `InvalidAmount`, `DepositTooLow`, `StreamLimitExceeded`, `NgoNotVerified`, `ContractPaused`, `SelfStream`, `InvalidNgo`, `InvalidToken`, `RateTooHigh`, `StreamTooShort`, `ArithmeticOverflow` | `created` |
 | `create_stream_with_start` | above plus `start: u64` / `Result<u64, Error>` | donor | above plus `StartTooFar` | `created` |
 | `create_stream_with_memo` | above plus `memo: Bytes` / `Result<u64, Error>` | donor | above plus `MemoTooLong` | `created` |
+| `set_memo` | `stream_id: u64, memo: Bytes` / `Result<(), Error>` | donor | `StreamNotFound`, `StreamCancelled`, `MemoTooLong` | `memoset` |
 | `pause_stream` | `stream_id: u64` / `Result<i128, Error>` | donor | `StreamNotFound`, `StreamAlreadyPaused`, `StreamCancelled` | `streampause`, `drained` when applicable |
 | `resume_stream` | `stream_id: u64` / `Result<(), Error>` | donor | `StreamNotFound`, `StreamNotPaused`, `StreamCancelled` | `streamresume` |
 | `withdraw` | `stream_id: u64` / `Result<i128, Error>` | NGO / payout authorizer | `StreamNotFound`, `NothingToWithdraw`, `ContractPaused`, `StreamPaused`, `StreamCancelled` | `withdraw`, `drained` |
